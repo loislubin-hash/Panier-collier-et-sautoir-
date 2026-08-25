@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ma boutique - Colliers et Sautoirs</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #f8f8f8;
+}
+
+h1 {
+    text-align: center;
+}
+
+.produit,
+.panier {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.produit h2 {
+    margin-top: 0;
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.article-panier {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📿 Colliers & Sautoirs</h1>
+
+
+<!-- COLLIER LANA -->
+
+<div class="produit">
+
+    <h2>Collier Lana</h2>
+
+    <p>
+        Prix : <strong>3,50 €</strong>
+    </p>
+
+    <button onclick="ajouterAuPanier('Collier Lana', 3.50)">
+        🛒 Ajouter au panier
+    </button>
+
+</div>
+
+
+<!-- COLLIER CALIE -->
+
+<div class="produit">
+
+    <h2>Collier Calie</h2>
+
+    <p>
+        Prix : <strong>3,50 €</strong>
+    </p>
+
+    <button onclick="ajouterAuPanier('Collier Calie', 3.50)">
+        🛒 Ajouter au panier
+    </button>
+
+</div>
+
+
+<!-- SAUTOIR MAYA -->
+
+<div class="produit">
+
+    <h2>Sautoir Maya</h2>
+
+    <p>
+        Prix : <strong>3,50 €</strong>
+    </p>
+
+    <button onclick="ajouterAuPanier('Sautoir Maya', 3.50)">
+        🛒 Ajouter au panier
+    </button>
+
+</div>
+
+
+<!-- SAUTOIR LOANE -->
+
+<div class="produit">
+
+    <h2>Sautoir Loane</h2>
+
+    <p>
+        Prix : <strong>4,50 €</strong>
+    </p>
+
+    <button onclick="ajouterAuPanier('Sautoir Loane', 4.50)">
+        🛒 Ajouter au panier
+    </button>
+
+</div>
+
+
+<!-- PANIER -->
+
+<div class="panier">
+
+    <h2>🛒 Mon panier</h2>
+
+    <div id="panier">
+
+        <p>
+            Votre panier est vide.
+        </p>
+
+    </div>
+
+
+    <p class="total">
+
+        Total :
+        <span id="total">
+            0,00 €
+        </span>
+
+    </p>
+
+
+    <button onclick="acheter()">
+
+        💳 Acheter
+
+    </button>
+
+</div>
+
+
+<script>
+
+let panier = [];
+
+
+function ajouterAuPanier(nom, prix) {
+
+    let produit = panier.find(
+        article => article.nom === nom
+    );
+
+
+    if (produit) {
+
+        produit.quantite++;
+
+    } else {
+
+        panier.push({
+
+            nom: nom,
+
+            prix: prix,
+
+            quantite: 1
+
+        });
+
+    }
+
+
+    afficherPanier();
+
+}
+
+
+
+function afficherPanier() {
+
+    let panierElement =
+        document.getElementById("panier");
+
+    let totalElement =
+        document.getElementById("total");
+
+
+    panierElement.innerHTML = "";
+
+
+    if (panier.length === 0) {
+
+        panierElement.innerHTML =
+            "<p>Votre panier est vide.</p>";
+
+        totalElement.textContent =
+            "0,00 €";
+
+        return;
+
+    }
+
+
+    let total = 0;
+
+
+    panier.forEach((article, index) => {
+
+
+        let sousTotal =
+            article.prix *
+            article.quantite;
+
+
+        total += sousTotal;
+
+
+        panierElement.innerHTML += `
+
+            <div class="article-panier">
+
+                <strong>
+                    ${article.nom}
+                </strong>
+
+                <br>
+
+                ${article.prix
+                    .toFixed(2)
+                    .replace(".", ",")
+                } €
+
+                ×
+
+                ${article.quantite}
+
+                <br>
+
+
+                <button
+                    onclick="diminuer(${index})"
+                >
+                    −
+                </button>
+
+
+                <button
+                    onclick="augmenter(${index})"
+                >
+                    +
+                </button>
+
+
+                <button
+                    onclick="supprimer(${index})"
+                >
+                    🗑️ Supprimer
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+
+    totalElement.textContent =
+        total
+            .toFixed(2)
+            .replace(".", ",")
+        + " €";
+
+}
+
+
+
+function augmenter(index) {
+
+    panier[index].quantite++;
+
+    afficherPanier();
+
+}
+
+
+
+function diminuer(index) {
+
+    panier[index].quantite--;
+
+
+    if (
+        panier[index].quantite <= 0
+    ) {
+
+        panier.splice(index, 1);
+
+    }
+
+
+    afficherPanier();
+
+}
+
+
+
+function supprimer(index) {
+
+    panier.splice(index, 1);
+
+    afficherPanier();
+
+}
+
+
+
+function acheter() {
+
+    if (panier.length === 0) {
+
+        alert(
+            "Votre panier est vide !"
+        );
+
+        return;
+
+    }
+
+
+    alert(
+        "Votre commande est prête !\n\n" +
+        "Le paiement devra être connecté."
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>
